@@ -40,8 +40,12 @@ def predict_churn(input_data: dict):
         "is_weekend"
     ]]
 
-    
-    
+    X_scaled = scaler.transform(df)
+
+    X_scaled = pd.DataFrame(X_scaled, columns=df.columns)
+
+    prob = model.predict_proba(X_scaled)[:,1][0]
+    pred = int(prob > threshold)
 
     return {
         "churn_probability": float(prob),
